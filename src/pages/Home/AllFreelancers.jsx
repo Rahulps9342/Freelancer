@@ -2,99 +2,108 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import FreelancerCard from "../../components/card/FreelancerCard.jsx";
 
+// FREELANCER DATA
 const freelancersData = [
   {
     id: 1,
-    name: "John Smith",
-    avatar: "/images/freelancer-1.jpg",
-    coverImage: "/images/cover-1.jpg",
+    name: "Arun Kumar",
+    avatar: "https://i.pravatar.cc/150?img=12",
+    coverImage: "https://picsum.photos/seed/design-cover/500/250",
     category: "UI/UX Designer",
-    location: "New York",
-    available: true,
-    jobs: 45,
-    completed: 98,
+    location: "Coimbatore, Tamil Nadu",
+    isAvailable: true,
+    totalJobs: 42,
+    completedPercent: 95,
     rating: 4.9,
     experience: "3-5 Years",
-    skills: ["Figma", "Adobe XD", "UI Design"],
-    href: "/freelancer/1",
+    skills: ["Figma", "Photoshop", "Adobe XD", "Prototyping"],
+    href: "/freelancers/1",
   },
   {
     id: 2,
-    name: "Sarah Johnson",
-    avatar: "/images/freelancer-2.jpg",
-    coverImage: "/images/cover-2.jpg",
-    category: "Web Developer",
-    location: "London",
-    available: true,
-    jobs: 32,
-    completed: 95,
+    name: "Priya Sharma",
+    avatar: "https://i.pravatar.cc/150?img=47",
+    coverImage: "https://picsum.photos/seed/development-cover/500/250",
+    category: "Full Stack Developer",
+    location: "Chennai, Tamil Nadu",
+    isAvailable: true,
+    totalJobs: 36,
+    completedPercent: 92,
     rating: 4.8,
     experience: "3-5 Years",
-    skills: ["React", "JavaScript", "CSS"],
-    href: "/freelancer/2",
+    skills: ["React", "Node.js", "MongoDB", "Express"],
+    href: "/freelancers/2",
   },
   {
     id: 3,
-    name: "Michael Brown",
-    avatar: "/images/freelancer-3.jpg",
-    coverImage: "/images/cover-3.jpg",
-    category: "Graphic Designer",
-    location: "California",
-    available: false,
-    jobs: 28,
-    completed: 92,
-    rating: 4.7,
-    experience: "1-3 Years",
-    skills: ["Photoshop", "Illustrator", "Branding"],
-    href: "/freelancer/3",
+    name: "Rahul Mehta",
+    avatar: "https://i.pravatar.cc/150?img=33",
+    coverImage: "https://picsum.photos/seed/marketing-cover/500/250",
+    category: "Digital Marketing Specialist",
+    location: "Bengaluru, Karnataka",
+    isAvailable: false,
+    totalJobs: 58,
+    completedPercent: 97,
+    rating: 4.9,
+    experience: "5+ Years",
+    skills: [
+      "SEO",
+      "Google Ads",
+      "Content Marketing",
+      "Analytics",
+      "AI",
+      "New Skill",
+    ],
+    href: "/freelancers/3",
   },
   {
     id: 4,
-    name: "Emily Davis",
-    avatar: "/images/freelancer-4.jpg",
-    coverImage: "/images/cover-4.jpg",
-    category: "Content Writer",
-    location: "New York",
-    available: true,
-    jobs: 56,
-    completed: 99,
-    rating: 5.0,
-    experience: "5+ Years",
-    skills: ["SEO", "Blog Writing", "Copywriting"],
-    href: "/freelancer/4",
+    name: "Sneha Reddy",
+    avatar: "https://i.pravatar.cc/150?img=44",
+    coverImage: "https://picsum.photos/seed/graphic-design-cover/500/250",
+    category: "Graphic Designer",
+    location: "Hyderabad, Telangana",
+    isAvailable: true,
+    totalJobs: 29,
+    completedPercent: 90,
+    rating: 4.7,
+    experience: "1-3 Years",
+    skills: ["Illustrator", "Photoshop", "Canva", "Branding"],
+    href: "/freelancers/4",
   },
-  {
+   {
     id: 5,
-    name: "David Wilson",
-    avatar: "/images/freelancer-5.jpg",
-    coverImage: "/images/cover-5.jpg",
+    name: "Arun Kumar",
+    avatar: "https://i.pravatar.cc/150?img=12",
+    coverImage: "https://picsum.photos/seed/design-cover/500/250",
     category: "UI/UX Designer",
-    location: "London",
-    available: true,
-    jobs: 65,
-    completed: 97,
+    location: "Coimbatore, Tamil Nadu",
+    isAvailable: true,
+    totalJobs: 42,
+    completedPercent: 95,
     rating: 4.9,
     experience: "3-5 Years",
-    skills: ["Figma", "Illustrator", "Photoshop", "HTML", "CSS"],
-    href: "/freelancer/5",
+    skills: ["Figma", "Photoshop", "Adobe XD", "Prototyping"],
+    href: "/freelancers/1",
   },
   {
     id: 6,
-    name: "Olivia Martin",
-    avatar: "/images/freelancer-6.jpg",
-    coverImage: "/images/cover-6.jpg",
-    category: "Graphic Designer",
-    location: "New York",
-    available: true,
-    jobs: 52,
-    completed: 96,
+    name: "Priya Sharma",
+    avatar: "https://i.pravatar.cc/150?img=47",
+    coverImage: "https://picsum.photos/seed/development-cover/500/250",
+    category: "Full Stack Developer",
+    location: "Chennai, Tamil Nadu",
+    isAvailable: true,
+    totalJobs: 36,
+    completedPercent: 92,
     rating: 4.8,
-    experience: "5+ Years",
-    skills: ["Photoshop", "Illustrator", "Figma", "Branding"],
-    href: "/freelancer/6",
+    experience: "3-5 Years",
+    skills: ["React", "Node.js", "MongoDB", "Express"],
+    href: "/freelancers/2",
   },
 ];
 
+// CATEGORY GROUPS
 const categoryGroups = [
   {
     title: "Design & Creativity",
@@ -118,11 +127,20 @@ const categoryGroups = [
     ],
   },
   {
+    title: "Marketing",
+    items: [
+      "Digital Marketing",
+      "SEO",
+      "Social Media Marketing",
+    ],
+  },
+  {
     title: "Writing & Translation",
     items: ["Content Writing", "Blog Writing", "Copywriting"],
   },
 ];
 
+// CATEGORY MAPPING
 const categoryMapping = {
   "App Design": ["app design"],
   "UI UX Design": ["ui/ux", "ui ux", "ui design", "ux design"],
@@ -133,8 +151,11 @@ const categoryMapping = {
   "Web Development": ["web developer", "web development"],
   "Frontend Development": ["frontend development", "react"],
   "Backend Development": ["backend development", "node.js"],
-  "Full Stack Development": ["full stack development", "mern"],
+  "Full Stack Development": ["full stack"],
   "Mobile App Development": ["mobile app development"],
+  "Digital Marketing": ["digital marketing"],
+  SEO: ["seo"],
+  "Social Media Marketing": ["social media marketing"],
   "Content Writing": ["content writer", "content writing"],
   "Blog Writing": ["blog writing"],
   Copywriting: ["copywriting"],
@@ -331,6 +352,11 @@ export default function AllFreelancers({
     const searchKeywords = categoryMapping[search.trim()] || [];
 
     return normalizedFreelancers.filter((freelancer) => {
+      const searchableValues = [
+        freelancer.category || "",
+        ...freelancer.skills,
+      ];
+
       const matchesSearch =
         !searchValue ||
         freelancer.name?.toLowerCase().includes(searchValue) ||
@@ -340,10 +366,7 @@ export default function AllFreelancers({
           String(skill).toLowerCase().includes(searchValue)
         ) ||
         searchKeywords.some((keyword) =>
-          [
-            freelancer.category || "",
-            ...freelancer.skills,
-          ].some((value) =>
+          searchableValues.some((value) =>
             String(value).toLowerCase().includes(keyword)
           )
         );
@@ -354,10 +377,7 @@ export default function AllFreelancers({
           const keywords = categoryMapping[selected] || [];
 
           return keywords.some((keyword) =>
-            [
-              freelancer.category || "",
-              ...freelancer.skills,
-            ].some((value) =>
+            searchableValues.some((value) =>
               String(value).toLowerCase().includes(keyword)
             )
           );
@@ -477,7 +497,6 @@ export default function AllFreelancers({
   return (
     <section className="w-full min-h-screen bg-white py-6">
       <div className="max-w-[1250px] mx-auto px-4">
-
         <div className="grid grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)] gap-4">
 
           {/* LEFT FILTER SIDEBAR */}
@@ -645,7 +664,6 @@ export default function AllFreelancers({
                   </div>
                 )}
               </div>
-
             </div>
           </aside>
 
@@ -688,7 +706,6 @@ export default function AllFreelancers({
                 {/* SEARCH SUGGESTIONS */}
                 {showSearchSuggestions && (
                   <div className="absolute top-full left-0 right-0 mt-1 bg-white border border-gray-100 rounded-lg shadow-lg z-50 max-h-64 overflow-y-auto">
-
                     {searchSuggestions.length > 0 ? (
                       searchSuggestions.map((item) => (
                         <button
@@ -703,18 +720,9 @@ export default function AllFreelancers({
                             stroke="currentColor"
                             viewBox="0 0 24 24"
                           >
-                            <circle
-                              cx="11"
-                              cy="11"
-                              r="7"
-                              strokeWidth="1.8"
-                            />
-                            <path
-                              d="m16 16 4 4"
-                              strokeWidth="1.8"
-                            />
+                            <circle cx="11" cy="11" r="7" strokeWidth="1.8" />
+                            <path d="m16 16 4 4" strokeWidth="1.8" />
                           </svg>
-
                           {item}
                         </button>
                       ))
@@ -740,12 +748,7 @@ export default function AllFreelancers({
                       d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"
                       strokeWidth="1.8"
                     />
-                    <circle
-                      cx="12"
-                      cy="10"
-                      r="2.5"
-                      strokeWidth="1.8"
-                    />
+                    <circle cx="12" cy="10" r="2.5" strokeWidth="1.8" />
                   </svg>
 
                   <input
@@ -768,7 +771,6 @@ export default function AllFreelancers({
                 {/* LOCATION SUGGESTIONS */}
                 {showLocationSuggestions && (
                   <div className="absolute top-full left-0 right-0 mt-1 bg-white border border-gray-100 rounded-lg shadow-lg z-50 max-h-64 overflow-y-auto">
-
                     {locationSuggestions.length > 0 ? (
                       locationSuggestions.map((item) => (
                         <button
@@ -787,14 +789,8 @@ export default function AllFreelancers({
                               d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"
                               strokeWidth="1.8"
                             />
-                            <circle
-                              cx="12"
-                              cy="10"
-                              r="2.5"
-                              strokeWidth="1.8"
-                            />
+                            <circle cx="12" cy="10" r="2.5" strokeWidth="1.8" />
                           </svg>
-
                           {item}
                         </button>
                       ))
@@ -806,7 +802,6 @@ export default function AllFreelancers({
                   </div>
                 )}
               </div>
-
             </div>
 
             {/* RESULT COUNT */}
@@ -857,7 +852,6 @@ export default function AllFreelancers({
             {/* PAGINATION */}
             {totalPages > 1 && (
               <div className="flex items-center justify-center gap-2 mt-8">
-
                 <button
                   type="button"
                   disabled={currentPage === 1}
@@ -897,10 +891,8 @@ export default function AllFreelancers({
                 >
                   ›
                 </button>
-
               </div>
             )}
-
           </main>
         </div>
       </div>
@@ -915,7 +907,6 @@ export default function AllFreelancers({
             className="bg-white w-full max-w-[420px] h-[480px] rounded-xl shadow-2xl flex flex-col overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-
             {/* MODAL HEADER */}
             <div className="flex items-center justify-between px-4 py-3">
               <h2 className="text-xl font-semibold text-gray-900">
@@ -1007,7 +998,6 @@ export default function AllFreelancers({
                                 onChange={() => toggleCategory(item)}
                                 className="w-4 h-4 accent-blue-600 cursor-pointer"
                               />
-
                               {item}
                             </label>
                           ))}
@@ -1047,11 +1037,9 @@ export default function AllFreelancers({
                 </button>
               </div>
             </div>
-
           </div>
         </div>
       )}
-
     </section>
   );
 }
